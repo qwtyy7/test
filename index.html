@@ -1,0 +1,2704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIKAKI Pollution Testing Center — PUC Complete Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;600;700;800&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --glass-white: rgba(255,255,255,0.72);
+  --glass-border: rgba(255,255,255,0.55);
+  --glass-shadow: rgba(80,180,80,0.10);
+  --green-primary: #1a7a3c;
+  --green-mid: #2ecc71;
+  --green-light: #a8f0c0;
+  --green-pale: #e8fdf0;
+  --green-ultra: #f0fdf6;
+  --white: #ffffff;
+  --text-dark: #0d2b1a;
+  --text-mid: #2a5940;
+  --text-soft: #4a7c5e;
+  --accent: #00b050;
+  --accent-warm: #34d058;
+  --warn: #e67e22;
+  --danger: #e74c3c;
+  --pass: #27ae60;
+  --blur: blur(28px) saturate(1.6);
+  --font-display: 'DM Sans', 'SF Pro Display', -apple-system, sans-serif;
+  --font-body: 'DM Sans', -apple-system, sans-serif;
+  --radius: 24px;
+  --radius-sm: 14px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; overflow-x: hidden; }
+
+body {
+  font-family: var(--font-body);
+  background: #f0fdf6;
+  color: var(--text-dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ── ANIMATED BACKGROUND ── */
+.bg-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.bg-canvas::before {
+  content: '';
+  position: absolute;
+  width: 900px; height: 900px;
+  top: -200px; left: -200px;
+  background: radial-gradient(circle, rgba(46,204,113,0.22) 0%, transparent 70%);
+  animation: drift1 18s ease-in-out infinite alternate;
+}
+.bg-canvas::after {
+  content: '';
+  position: absolute;
+  width: 700px; height: 700px;
+  bottom: -150px; right: -150px;
+  background: radial-gradient(circle, rgba(26,122,60,0.18) 0%, transparent 70%);
+  animation: drift2 22s ease-in-out infinite alternate;
+}
+.bg-orb {
+  position: absolute;
+  width: 500px; height: 500px;
+  top: 40%; left: 45%;
+  background: radial-gradient(circle, rgba(168,240,192,0.25) 0%, transparent 70%);
+  animation: drift3 15s ease-in-out infinite alternate;
+}
+@keyframes drift1 { 0%{transform:translate(0,0) scale(1)} 100%{transform:translate(80px,60px) scale(1.15)} }
+@keyframes drift2 { 0%{transform:translate(0,0) scale(1)} 100%{transform:translate(-60px,-80px) scale(1.1)} }
+@keyframes drift3 { 0%{transform:translate(0,0)} 100%{transform:translate(-40px,50px)} }
+
+/* ── GLASS MIXIN ── */
+.glass {
+  background: var(--glass-white);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border: 1.5px solid var(--glass-border);
+  box-shadow: 0 8px 40px var(--glass-shadow), 0 1.5px 0 rgba(255,255,255,0.9) inset;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 14px 40px;
+  background: rgba(240,253,246,0.82);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  border-bottom: 1.5px solid rgba(46,204,113,0.18);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.nav-logo .logo-icon {
+  width: 42px; height: 42px;
+  background: linear-gradient(135deg, #1a7a3c, #2ecc71);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  box-shadow: 0 4px 14px rgba(26,122,60,0.3);
+}
+.nav-logo h1 {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--green-primary);
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+}
+.nav-logo p {
+  font-size: 10px;
+  color: var(--text-soft);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.nav-links {
+  display: flex;
+  gap: 6px;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-mid);
+  text-decoration: none;
+  padding: 7px 14px;
+  border-radius: 100px;
+  transition: all 0.25s;
+}
+.nav-links a:hover {
+  background: rgba(46,204,113,0.15);
+  color: var(--green-primary);
+}
+
+/* ── SECTIONS ── */
+section { position: relative; z-index: 1; }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 120px 40px 80px;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(46,204,113,0.15);
+  border: 1.5px solid rgba(46,204,113,0.35);
+  border-radius: 100px;
+  padding: 8px 20px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--green-primary);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 32px;
+  animation: fadeUp 0.8s ease both;
+}
+.hero-badge .dot {
+  width: 7px; height: 7px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
+
+.hero h1 {
+  font-size: clamp(42px, 7vw, 96px);
+  font-weight: 800;
+  line-height: 1.03;
+  letter-spacing: -2px;
+  color: var(--text-dark);
+  animation: fadeUp 0.9s 0.1s ease both;
+}
+.hero h1 .green { color: var(--green-primary); }
+.hero h1 .light { color: var(--green-mid); }
+
+.hero-sub {
+  font-size: clamp(16px, 2.2vw, 22px);
+  font-weight: 400;
+  color: var(--text-soft);
+  max-width: 680px;
+  line-height: 1.65;
+  margin: 28px auto 48px;
+  animation: fadeUp 1s 0.2s ease both;
+}
+
+.hero-cards {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  animation: fadeUp 1.1s 0.3s ease both;
+}
+.hero-card {
+  padding: 20px 28px;
+  border-radius: var(--radius);
+  text-align: left;
+  min-width: 200px;
+}
+.hero-card .hc-num {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--green-primary);
+  line-height: 1;
+}
+.hero-card .hc-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-soft);
+  margin-top: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.hero-scroll {
+  margin-top: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-soft);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  animation: fadeUp 1.2s 0.5s ease both;
+}
+.scroll-line {
+  width: 1px; height: 50px;
+  background: linear-gradient(to bottom, var(--green-mid), transparent);
+  animation: scrollLine 2s ease-in-out infinite;
+}
+@keyframes scrollLine { 0%,100%{height:50px;opacity:1} 50%{height:25px;opacity:0.4} }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── WHAT IS PUC ── */
+#what-is-puc {
+  padding: 100px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.section-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+.section-title {
+  font-size: clamp(32px, 5vw, 58px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  line-height: 1.08;
+  color: var(--text-dark);
+  margin-bottom: 20px;
+}
+.section-title .green { color: var(--green-primary); }
+
+.puc-what-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 60px;
+}
+.puc-what-card {
+  padding: 36px;
+  border-radius: var(--radius);
+}
+.puc-what-card .card-icon {
+  width: 54px; height: 54px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--green-primary), var(--green-mid));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px;
+  margin-bottom: 22px;
+  box-shadow: 0 6px 20px rgba(26,122,60,0.25);
+}
+.puc-what-card h3 {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+  letter-spacing: -0.5px;
+}
+.puc-what-card p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-soft);
+  font-weight: 400;
+}
+
+/* ── HOW PUC WORKS ── */
+#how-it-works {
+  padding: 100px 40px;
+  background: rgba(26,122,60,0.04);
+}
+.how-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.process-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 60px;
+  position: relative;
+}
+.process-steps::before {
+  content: '';
+  position: absolute;
+  left: 38px;
+  top: 38px;
+  bottom: 38px;
+  width: 3px;
+  background: linear-gradient(to bottom, var(--green-mid), rgba(46,204,113,0.1));
+  border-radius: 2px;
+}
+.step-row {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+  padding: 28px 0;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: all 0.6s ease;
+}
+.step-row.visible { opacity: 1; transform: translateX(0); }
+
+.step-num {
+  width: 78px; min-width: 78px; height: 78px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--green-primary), var(--green-mid));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px;
+  color: white;
+  font-weight: 800;
+  box-shadow: 0 8px 24px rgba(26,122,60,0.35);
+  position: relative;
+  z-index: 1;
+}
+.step-content {
+  padding: 28px 32px;
+  border-radius: var(--radius);
+  flex: 1;
+}
+.step-content h3 {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-dark);
+  letter-spacing: -0.5px;
+  margin-bottom: 10px;
+}
+.step-content p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-soft);
+}
+.step-tag {
+  display: inline-block;
+  background: rgba(46,204,113,0.15);
+  color: var(--green-primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 100px;
+  margin-bottom: 12px;
+}
+
+/* ── LIVE TESTING SIMULATION ── */
+#live-test {
+  padding: 100px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.sim-container {
+  border-radius: 32px;
+  overflow: hidden;
+  position: relative;
+  margin-top: 60px;
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: var(--blur);
+  border: 1.5px solid var(--glass-border);
+  box-shadow: 0 30px 80px rgba(26,122,60,0.12);
+}
+
+.sim-header {
+  background: linear-gradient(135deg, var(--green-primary), #0d5c2a);
+  padding: 28px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sim-header h2 {
+  color: white;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+.sim-header p { color: rgba(255,255,255,0.7); font-size: 13px; margin-top: 4px; }
+.live-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.18);
+  border: 1.5px solid rgba(255,255,255,0.3);
+  border-radius: 100px;
+  padding: 8px 18px;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.live-dot {
+  width: 8px; height: 8px;
+  background: #2ecc71;
+  border-radius: 50%;
+  animation: pulse 1.5s infinite;
+}
+
+/* SIMULATION STAGES */
+.sim-body {
+  padding: 40px;
+}
+
+/* Stage: Start */
+#stage-start {
+  text-align: center;
+  padding: 60px 40px;
+}
+#stage-start h3 {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--text-dark);
+  letter-spacing: -0.8px;
+  margin-bottom: 16px;
+}
+#stage-start p {
+  color: var(--text-soft);
+  font-size: 16px;
+  line-height: 1.65;
+  max-width: 520px;
+  margin: 0 auto 40px;
+}
+.btn-start {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, var(--green-primary), var(--accent));
+  color: white;
+  border: none;
+  border-radius: 100px;
+  padding: 18px 48px;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  letter-spacing: -0.3px;
+  box-shadow: 0 12px 40px rgba(26,122,60,0.4);
+  transition: all 0.3s ease;
+  font-family: var(--font-body);
+}
+.btn-start:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 50px rgba(26,122,60,0.5);
+}
+.btn-start:active { transform: translateY(0); }
+
+/* Stage progress bar */
+.stage-progress {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 40px;
+  padding: 0 10px;
+}
+.sp-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  position: relative;
+}
+.sp-step::after {
+  content: '';
+  position: absolute;
+  top: 17px;
+  left: 50%;
+  width: 100%;
+  height: 3px;
+  background: rgba(26,122,60,0.15);
+  z-index: 0;
+}
+.sp-step:last-child::after { display: none; }
+.sp-dot {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: rgba(26,122,60,0.12);
+  border: 2.5px solid rgba(26,122,60,0.25);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text-soft);
+  position: relative;
+  z-index: 1;
+  transition: all 0.4s ease;
+}
+.sp-dot.active {
+  background: var(--green-primary);
+  border-color: var(--green-primary);
+  color: white;
+  box-shadow: 0 4px 16px rgba(26,122,60,0.35);
+}
+.sp-dot.done {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+.sp-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--text-soft);
+  margin-top: 8px;
+  text-align: center;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+/* Stage panels */
+.sim-stage { display: none; }
+.sim-stage.active { display: block; animation: stageIn 0.5s ease; }
+@keyframes stageIn { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+
+/* Portal screen */
+.portal-screen {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2px solid rgba(26,122,60,0.2);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+  max-width: 700px;
+  margin: 0 auto;
+}
+.portal-bar {
+  background: #1e2024;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.portal-dots { display: flex; gap: 6px; }
+.portal-dots span {
+  width: 12px; height: 12px; border-radius: 50%;
+}
+.portal-url {
+  flex: 1;
+  background: rgba(255,255,255,0.1);
+  border-radius: 6px;
+  padding: 6px 12px;
+  color: rgba(255,255,255,0.7);
+  font-size: 12px;
+  font-family: monospace;
+}
+.portal-content {
+  background: #f5f7fa;
+  padding: 30px;
+}
+.portal-content .gov-header {
+  background: linear-gradient(135deg, #002244, #003366);
+  color: white;
+  padding: 16px 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.gov-logo {
+  width: 40px; height: 40px;
+  background: white;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+}
+.gov-header h4 { font-size: 15px; font-weight: 700; }
+.gov-header p { font-size: 11px; opacity: 0.8; }
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.input-group label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #333;
+  letter-spacing: 0.3px;
+}
+.sim-input {
+  padding: 12px 16px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: monospace;
+  letter-spacing: 2px;
+  transition: border 0.2s;
+  background: white;
+}
+.sim-input.typing { border-color: #002244; }
+.sim-input.filled { border-color: #27ae60; background: #f0fff4; }
+.btn-portal {
+  width: 100%;
+  padding: 13px;
+  background: linear-gradient(135deg, #002244, #003a7a);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 8px;
+  font-family: var(--font-body);
+  transition: all 0.2s;
+}
+.btn-portal:hover { opacity: 0.9; }
+
+/* OTP stage */
+.otp-container {
+  text-align: center;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 40px;
+}
+.otp-phone {
+  font-size: 48px;
+  margin-bottom: 16px;
+  animation: bounceIn 0.5s ease;
+}
+.otp-boxes {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin: 30px 0;
+}
+.otp-box {
+  width: 52px; height: 64px;
+  border: 2.5px solid rgba(26,122,60,0.3);
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--green-primary);
+  background: rgba(255,255,255,0.8);
+  transition: all 0.3s;
+}
+.otp-box.filled {
+  background: rgba(46,204,113,0.1);
+  border-color: var(--green-mid);
+}
+@keyframes bounceIn { from{transform:scale(0.7);opacity:0} to{transform:scale(1);opacity:1} }
+
+/* Vehicle photo stage */
+.camera-container {
+  max-width: 520px;
+  margin: 0 auto;
+  text-align: center;
+}
+.camera-viewport {
+  width: 100%;
+  aspect-ratio: 16/10;
+  background: #1a1a1a;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  border: 3px solid rgba(46,204,113,0.4);
+  margin: 24px 0;
+}
+.cam-scan {
+  position: absolute;
+  inset: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+.cam-vehicle {
+  font-size: 80px;
+  opacity: 0.8;
+  animation: vehiclePulse 3s ease-in-out infinite;
+}
+@keyframes vehiclePulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
+.cam-overlay {
+  position: absolute;
+  inset: 0;
+}
+.scan-line {
+  position: absolute;
+  left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--green-mid), transparent);
+  animation: scanMove 2.5s ease-in-out infinite;
+  box-shadow: 0 0 20px rgba(46,204,113,0.8);
+}
+@keyframes scanMove { 0%{top:10%} 100%{top:90%} }
+.corner-tl, .corner-tr, .corner-bl, .corner-br {
+  position: absolute;
+  width: 30px; height: 30px;
+  border-color: var(--green-mid);
+  border-style: solid;
+  border-width: 0;
+}
+.corner-tl { top: 15px; left: 15px; border-top-width: 3px; border-left-width: 3px; border-radius: 6px 0 0 0; }
+.corner-tr { top: 15px; right: 15px; border-top-width: 3px; border-right-width: 3px; border-radius: 0 6px 0 0; }
+.corner-bl { bottom: 15px; left: 15px; border-bottom-width: 3px; border-left-width: 3px; border-radius: 0 0 0 6px; }
+.corner-br { bottom: 15px; right: 15px; border-bottom-width: 3px; border-right-width: 3px; border-radius: 0 0 6px 0; }
+.plate-detected {
+  position: absolute;
+  bottom: 20px; left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.8);
+  color: var(--green-mid);
+  padding: 8px 20px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: monospace;
+  letter-spacing: 3px;
+  border: 1px solid rgba(46,204,113,0.5);
+  display: none;
+}
+
+/* Probe insertion stage */
+.probe-stage {
+  max-width: 700px;
+  margin: 0 auto;
+}
+.exhaust-animation {
+  background: #1a1a1a;
+  border-radius: 20px;
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+  margin: 24px 0;
+  min-height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.car-silhouette {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 0;
+}
+.car-body {
+  font-size: 100px;
+  line-height: 1;
+  filter: drop-shadow(0 8px 20px rgba(0,0,0,0.5));
+  transform: scaleX(-1);
+}
+.exhaust-pipe-area {
+  position: relative;
+  margin-left: -10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 8px;
+}
+.pipe-graphic {
+  width: 70px; height: 20px;
+  background: linear-gradient(to bottom, #555, #333, #222);
+  border-radius: 0 12px 12px 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.probe-inserted {
+  width: 50px; height: 10px;
+  background: linear-gradient(to right, #c0392b, #e74c3c, #e74c3c, #bdc3c7);
+  border-radius: 0 6px 6px 0;
+  position: absolute;
+  right: -50px;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: right 1.5s ease;
+  box-shadow: 0 0 14px rgba(231,76,60,0.6);
+}
+.probe-inserted.inside { right: 5px; }
+.smoke-particles {
+  position: absolute;
+  left: 0; top: 0; bottom: 0; right: 40%;
+  pointer-events: none;
+}
+.smoke-p {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(200,200,200,0.5);
+  animation: smokeRise 2s ease-out infinite;
+}
+@keyframes smokeRise {
+  0%{opacity:0.8;transform:translate(0,0) scale(0.5)}
+  100%{opacity:0;transform:translate(-60px,-80px) scale(2.5)}
+}
+
+/* Analysis stage */
+.analysis-container {
+  max-width: 680px;
+  margin: 0 auto;
+}
+.analyzer-machine {
+  background: linear-gradient(135deg, #2c3e50, #1a252f);
+  border-radius: 20px;
+  padding: 28px;
+  margin: 24px 0;
+  border: 2px solid rgba(46,204,113,0.2);
+}
+.machine-display {
+  background: #0a1628;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid rgba(46,204,113,0.3);
+  font-family: 'Courier New', monospace;
+  margin-bottom: 20px;
+}
+.machine-display .disp-title {
+  color: var(--green-mid);
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  opacity: 0.8;
+}
+.reading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(46,204,113,0.1);
+}
+.reading-row:last-child { border-bottom: none; }
+.reading-name {
+  color: rgba(255,255,255,0.6);
+  font-size: 12px;
+}
+.reading-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--green-mid);
+}
+.reading-bar {
+  width: 120px; height: 8px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.reading-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--green-mid);
+  width: 0;
+  transition: width 2s ease;
+}
+.reading-fill.warn { background: var(--warn); }
+.reading-fill.danger { background: var(--danger); }
+.reading-fill.safe { background: var(--pass); }
+
+.analysis-log {
+  background: #0a1628;
+  border-radius: 12px;
+  padding: 16px;
+  font-family: monospace;
+  font-size: 12px;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.6);
+  max-height: 150px;
+  overflow-y: auto;
+}
+.log-line { animation: logAppear 0.3s ease; }
+.log-line.green { color: var(--green-mid); }
+.log-line.yellow { color: #f39c12; }
+.log-line.red { color: #e74c3c; }
+@keyframes logAppear { from{opacity:0;transform:translateX(-10px)} to{opacity:1;transform:translateX(0)} }
+
+/* Result stage */
+.result-container {
+  max-width: 640px;
+  margin: 0 auto;
+}
+.certificate-card {
+  border-radius: 20px;
+  overflow: hidden;
+  border: 2px solid rgba(26,122,60,0.25);
+  box-shadow: 0 20px 60px rgba(26,122,60,0.15);
+}
+.cert-header {
+  background: linear-gradient(135deg, var(--green-primary), #0d5c2a);
+  padding: 24px 28px;
+  color: white;
+  text-align: center;
+}
+.cert-header .form-num {
+  font-size: 11px;
+  letter-spacing: 2px;
+  opacity: 0.7;
+  text-transform: uppercase;
+}
+.cert-header h3 { font-size: 22px; font-weight: 800; margin: 6px 0 2px; }
+.cert-header .govt { font-size: 13px; opacity: 0.8; }
+.cert-body {
+  background: white;
+  padding: 28px;
+}
+.cert-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f4f0;
+  font-size: 14px;
+}
+.cert-row:last-child { border-bottom: none; }
+.cert-row .label { color: #666; font-weight: 500; }
+.cert-row .value { font-weight: 800; color: var(--text-dark); }
+.cert-row .value.pass { color: var(--pass); }
+.cert-row .value.fail { color: var(--danger); }
+.cert-emission-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  font-size: 13px;
+}
+.cert-emission-table th {
+  background: rgba(26,122,60,0.08);
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 700;
+  color: var(--text-dark);
+  font-size: 12px;
+}
+.cert-emission-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(26,122,60,0.08);
+}
+.cert-emission-table tr:last-child td { border-bottom: none; }
+.status-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.status-badge.pass { background: rgba(39,174,96,0.12); color: var(--pass); }
+.status-badge.fail { background: rgba(231,76,60,0.12); color: var(--danger); }
+.cert-footer {
+  background: rgba(26,122,60,0.04);
+  padding: 18px 28px;
+  border-top: 1px solid rgba(26,122,60,0.1);
+  font-size: 11px;
+  color: var(--text-soft);
+  text-align: center;
+  line-height: 1.7;
+}
+
+/* Validity box */
+.validity-box {
+  border-radius: 16px;
+  padding: 24px 28px;
+  margin: 24px 0;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.validity-box.pass-box {
+  background: rgba(39,174,96,0.08);
+  border: 2px solid rgba(39,174,96,0.25);
+}
+.validity-box.fail-box {
+  background: rgba(231,76,60,0.08);
+  border: 2px solid rgba(231,76,60,0.25);
+}
+.v-icon { font-size: 40px; }
+.v-text h4 { font-size: 18px; font-weight: 800; color: var(--text-dark); }
+.v-text p { font-size: 13px; color: var(--text-soft); margin-top: 4px; line-height: 1.6; }
+
+.next-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--green-primary);
+  color: white;
+  border: none;
+  border-radius: 100px;
+  padding: 14px 32px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: all 0.25s;
+  margin-top: 20px;
+  box-shadow: 0 8px 24px rgba(26,122,60,0.3);
+}
+.next-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(26,122,60,0.4); }
+.reset-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(26,122,60,0.1);
+  color: var(--green-primary);
+  border: 2px solid rgba(26,122,60,0.2);
+  border-radius: 100px;
+  padding: 14px 32px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: all 0.25s;
+  margin-top: 20px;
+  margin-left: 12px;
+}
+.reset-btn:hover { background: rgba(26,122,60,0.15); }
+
+/* Stage text */
+.stage-heading {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text-dark);
+  letter-spacing: -0.6px;
+  margin-bottom: 10px;
+}
+.stage-sub {
+  font-size: 14px;
+  color: var(--text-soft);
+  line-height: 1.65;
+  margin-bottom: 24px;
+}
+
+/* ── GAS INFO ── */
+#gas-info {
+  padding: 100px 40px;
+  background: rgba(26,122,60,0.03);
+}
+.gas-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.gas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 60px;
+}
+.gas-card {
+  border-radius: var(--radius);
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: default;
+}
+.gas-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 60px rgba(26,122,60,0.15);
+}
+.gas-card::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  opacity: 0.06;
+}
+.gas-card.co::before { background: var(--danger); }
+.gas-card.hc::before { background: var(--warn); }
+.gas-card.nox::before { background: #9b59b6; }
+.gas-card.co2::before { background: var(--green-primary); }
+.gas-card.pm::before { background: #7f8c8d; }
+.gas-card.lambda::before { background: var(--accent); }
+
+.gas-symbol {
+  font-size: 36px;
+  font-weight: 800;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.gas-symbol sub { font-size: 20px; }
+.gas-card.co .gas-symbol { color: var(--danger); }
+.gas-card.hc .gas-symbol { color: var(--warn); }
+.gas-card.nox .gas-symbol { color: #9b59b6; }
+.gas-card.co2 .gas-symbol { color: var(--green-primary); }
+.gas-card.pm .gas-symbol { color: #7f8c8d; }
+.gas-card.lambda .gas-symbol { color: var(--accent); }
+
+.gas-name {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+}
+.gas-desc {
+  font-size: 14px;
+  color: var(--text-soft);
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+.gas-danger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.danger-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+.danger-meter {
+  flex: 1;
+  height: 6px;
+  background: rgba(0,0,0,0.08);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.danger-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 1s ease;
+}
+.gas-global {
+  font-size: 12px;
+  color: var(--text-soft);
+  line-height: 1.6;
+  padding: 12px;
+  background: rgba(0,0,0,0.03);
+  border-radius: 10px;
+  margin-top: 14px;
+}
+.gas-global strong { color: var(--text-dark); }
+.gas-limit {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  background: rgba(26,122,60,0.08);
+  color: var(--green-primary);
+}
+
+/* ── EMISSION NORMS ── */
+#emission-norms {
+  padding: 100px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.norms-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 50px;
+}
+.norm-card {
+  border-radius: var(--radius);
+  padding: 28px;
+  border-left: 5px solid;
+  transition: transform 0.3s;
+}
+.norm-card:hover { transform: translateY(-5px); }
+.norm-card.bs1 { border-color: #95a5a6; }
+.norm-card.bs2 { border-color: #3498db; }
+.norm-card.bs3 { border-color: #e67e22; }
+.norm-card.bs4 { border-color: var(--green-primary); }
+.norm-card.bs6 { border-color: #9b59b6; }
+.norm-card.bs6e { border-color: #1abc9c; }
+.norm-tag {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  margin-bottom: 16px;
+}
+.bs1 .norm-tag { background: rgba(149,165,166,0.15); color: #7f8c8d; }
+.bs2 .norm-tag { background: rgba(52,152,219,0.15); color: #2980b9; }
+.bs3 .norm-tag { background: rgba(230,126,34,0.15); color: #e67e22; }
+.bs4 .norm-tag { background: rgba(26,122,60,0.12); color: var(--green-primary); }
+.bs6 .norm-tag { background: rgba(155,89,182,0.12); color: #8e44ad; }
+.bs6e .norm-tag { background: rgba(26,188,156,0.12); color: #16a085; }
+.norm-card h3 { font-size: 17px; font-weight: 800; color: var(--text-dark); margin-bottom: 6px; }
+.norm-card .year { font-size: 12px; color: var(--text-soft); margin-bottom: 12px; font-weight: 600; }
+.norm-card p { font-size: 13px; color: var(--text-soft); line-height: 1.65; }
+.norm-validity {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  background: rgba(26,122,60,0.08);
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--green-primary);
+}
+
+/* ── FAILED CERT PRECAUTIONS ── */
+#failed-precautions {
+  padding: 100px 40px;
+  background: rgba(231,76,60,0.03);
+}
+.fail-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.fail-alert-header {
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(231,76,60,0.1), rgba(231,76,60,0.05));
+  border: 2px solid rgba(231,76,60,0.2);
+  padding: 32px 36px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 50px;
+}
+.fail-alert-icon { font-size: 48px; }
+.fail-alert-header h3 { font-size: 24px; font-weight: 800; color: #c0392b; margin-bottom: 8px; }
+.fail-alert-header p { font-size: 14px; color: var(--text-soft); line-height: 1.65; }
+
+.precautions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.precaution-card {
+  border-radius: var(--radius);
+  padding: 32px;
+  border-left: 4px solid var(--warn);
+  position: relative;
+}
+.precaution-card.priority { border-left-color: var(--danger); }
+.prec-num {
+  font-size: 44px;
+  font-weight: 800;
+  color: rgba(230,126,34,0.12);
+  line-height: 1;
+  margin-bottom: 14px;
+}
+.precaution-card.priority .prec-num { color: rgba(231,76,60,0.12); }
+.precaution-card h4 {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+}
+.precaution-card p {
+  font-size: 14px;
+  color: var(--text-soft);
+  line-height: 1.7;
+}
+.prec-tip {
+  margin-top: 14px;
+  padding: 12px 16px;
+  background: rgba(230,126,34,0.08);
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #a04000;
+  line-height: 1.6;
+}
+.precaution-card.priority .prec-tip {
+  background: rgba(231,76,60,0.08);
+  color: #c0392b;
+}
+
+/* ── PIKAKI CENTER ── */
+#our-center {
+  padding: 100px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.center-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: 60px;
+  align-items: start;
+}
+.center-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.pikaki-card {
+  border-radius: var(--radius);
+  padding: 36px;
+  position: relative;
+  overflow: hidden;
+}
+.pikaki-logo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.pl-icon {
+  width: 64px; height: 64px;
+  background: linear-gradient(135deg, var(--green-primary), var(--green-mid));
+  border-radius: 18px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px;
+  box-shadow: 0 8px 24px rgba(26,122,60,0.3);
+}
+.pl-text h3 {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text-dark);
+  letter-spacing: -0.3px;
+}
+.pl-text p { font-size: 12px; color: var(--text-soft); margin-top: 2px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+
+.center-detail-row {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(26,122,60,0.08);
+}
+.center-detail-row:last-child { border-bottom: none; }
+.cd-icon {
+  width: 38px; min-width: 38px; height: 38px;
+  border-radius: 10px;
+  background: rgba(26,122,60,0.1);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+.cd-text label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: block;
+  margin-bottom: 3px;
+}
+.cd-text p {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.5;
+}
+
+.map-embed {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 2px solid var(--glass-border);
+  box-shadow: 0 20px 60px rgba(26,122,60,0.12);
+  height: 420px;
+  position: relative;
+}
+.map-embed iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+.map-overlay-badge {
+  position: absolute;
+  top: 16px; left: 16px;
+  background: white;
+  border-radius: 12px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-dark);
+  z-index: 10;
+}
+
+/* ── GLOBAL WARMING ── */
+#global-warming {
+  padding: 100px 40px;
+  background: linear-gradient(135deg, rgba(26,122,60,0.05), rgba(168,240,192,0.08));
+}
+.warming-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.warming-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: 60px;
+}
+.w-stat-card {
+  border-radius: var(--radius);
+  padding: 28px;
+  text-align: center;
+}
+.w-stat-num {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin-bottom: 8px;
+}
+.w-stat-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+.warming-story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 40px;
+}
+.warming-story-card {
+  border-radius: var(--radius);
+  padding: 32px;
+}
+.ws-icon { font-size: 36px; margin-bottom: 16px; }
+.ws-title { font-size: 20px; font-weight: 800; color: var(--text-dark); margin-bottom: 10px; letter-spacing: -0.3px; }
+.ws-text { font-size: 14px; color: var(--text-soft); line-height: 1.75; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--green-primary);
+  color: white;
+  padding: 60px 40px 40px;
+  position: relative;
+  z-index: 1;
+}
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+.footer-brand h3 { font-size: 22px; font-weight: 800; margin-bottom: 10px; }
+.footer-brand p { font-size: 13px; opacity: 0.7; line-height: 1.7; max-width: 340px; }
+.footer-links h4 { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; opacity: 0.6; margin-bottom: 14px; }
+.footer-links ul { list-style: none; }
+.footer-links li { margin-bottom: 8px; }
+.footer-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 14px; font-weight: 500; transition: opacity 0.2s; }
+.footer-links a:hover { opacity: 1; color: white; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.15);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+/* ── UTILITIES ── */
+.container { max-width: 1200px; margin: 0 auto; }
+.text-center { text-align: center; }
+.mb-sm { margin-bottom: 24px; }
+.mt-lg { margin-top: 60px; }
+
+/* Intersection observer animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--green-ultra); }
+::-webkit-scrollbar-thumb { background: rgba(26,122,60,0.3); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(26,122,60,0.5); }
+
+/* Responsive touch */
+@media (max-width: 900px) {
+  .puc-what-grid { grid-template-columns: 1fr; }
+  .gas-grid { grid-template-columns: 1fr 1fr; }
+  .norms-grid { grid-template-columns: 1fr 1fr; }
+  .center-grid { grid-template-columns: 1fr; }
+  .warming-stats { grid-template-columns: 1fr 1fr; }
+  .warming-story { grid-template-columns: 1fr; }
+  .precautions-grid { grid-template-columns: 1fr; }
+  nav { padding: 14px 20px; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-canvas"><div class="bg-orb"></div></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-icon">🌿</div>
+    <div>
+      <h1>PIKAKI PUC CENTER</h1>
+      <p>Authorised by Government of Odisha</p>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#what-is-puc">What is PUC</a></li>
+    <li><a href="#how-it-works">How it Works</a></li>
+    <li><a href="#live-test">Live Test</a></li>
+    <li><a href="#gas-info">Gases</a></li>
+    <li><a href="#emission-norms">Norms</a></li>
+    <li><a href="#failed-precautions">Failed?</a></li>
+    <li><a href="#our-center">Our Center</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-badge"><span class="dot"></span> Government Authorised Testing Center · Odisha</div>
+  <div class="hero">
+    <h1>Everything About<br><span class="green">Pollution Under</span><br><span class="light">Control</span> Testing</h1>
+    <p class="hero-sub">The world's most complete guide to PUC — from science to simulation. Understand how your vehicle's emissions are tested, what the gases mean, and why it matters for our planet.</p>
+    <div class="hero-cards">
+      <div class="hero-card glass">
+        <div class="hc-num">Form 59</div>
+        <div class="hc-label">Official certificate format</div>
+      </div>
+      <div class="hero-card glass">
+        <div class="hc-num">6 mo</div>
+        <div class="hc-label">BS-I/II/III validity period</div>
+      </div>
+      <div class="hero-card glass">
+        <div class="hc-num">1 yr</div>
+        <div class="hc-label">BS-IV/VI validity period</div>
+      </div>
+      <div class="hero-card glass">
+        <div class="hc-num">₹118</div>
+        <div class="hc-label">Inclusive of 18% GST</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll to explore
+  </div>
+</section>
+
+<!-- WHAT IS PUC -->
+<section id="what-is-puc">
+  <div class="section-label">The Basics</div>
+  <h2 class="section-title">What is <span class="green">PUC Testing?</span></h2>
+  <p style="font-size:17px;color:var(--text-soft);max-width:680px;line-height:1.7;margin-top:16px;">
+    Pollution Under Control (PUC) is a mandatory certification under the Central Motor Vehicles Rules, 1989, that verifies your vehicle's exhaust emissions are within legally permissible limits.
+  </p>
+
+  <div class="puc-what-grid">
+    <div class="puc-what-card glass reveal">
+      <div class="card-icon">⚖️</div>
+      <h3>Legal Mandate</h3>
+      <p>Under Rule 115 of the Central Motor Vehicles Rules, 1989, every motor vehicle plying on public roads must carry a valid PUC certificate. Driving without one is a punishable offence under Section 190(2) of the Motor Vehicles Act with a fine of ₹1,000 for the first offence and ₹2,000 for subsequent offences. Traffic police routinely check PUC at checkpoints.</p>
+    </div>
+    <div class="puc-what-card glass reveal">
+      <div class="card-icon">🏭</div>
+      <h3>What Gets Tested?</h3>
+      <p>For petrol/CNG vehicles: Carbon Monoxide (CO) percentage and Hydrocarbon (HC/THC) in ppm are tested at both idle and high-idle RPM, along with Lambda (air-fuel ratio). For diesel vehicles: Smoke opacity (light absorption coefficient in m⁻¹) is tested. The measured values must fall within Bharat Stage emission limits assigned to your vehicle.</p>
+    </div>
+    <div class="puc-what-card glass reveal">
+      <div class="card-icon">📋</div>
+      <h3>Certificate Format — Form 59</h3>
+      <p>The official PUC certificate is issued under Form 59 as per Rule 115(2) of the CMVR. It includes the Certificate Serial Number, Registration Number, Manufacturing date, Emission Norms (BS standard), Fuel type, PUC Operator code, GSTIN, fees paid, and a table of all measured emission values with their limits. The certificate is system-generated via the National Register of Motor Vehicles portal and requires no manual signature.</p>
+    </div>
+    <div class="puc-what-card glass reveal">
+      <div class="card-icon">📅</div>
+      <h3>Validity & Renewal</h3>
+      <p>New vehicles registered after April 1, 2000 must undergo PUC testing from day one of registration. The validity period depends on your vehicle's Bharat Stage: BS-I, BS-II, and BS-III vehicles get 6 months validity per test. BS-IV and BS-VI vehicles get 1 year validity. Validity always counts from the date and time of actual testing — not from expiry of the previous certificate. If you fail, no validity date is assigned.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works">
+  <div class="how-inner">
+    <div class="section-label">Step-by-Step Process</div>
+    <h2 class="section-title">How <span class="green">PUC Testing</span> Works</h2>
+    <p style="font-size:17px;color:var(--text-soft);max-width:680px;line-height:1.7;margin-top:16px;">
+      From the government portal to the printed certificate — here is every step of an actual PUC test, in precise detail.
+    </p>
+
+    <div class="process-steps">
+      <div class="step-row">
+        <div class="step-num">1</div>
+        <div class="step-content glass">
+          <div class="step-tag">Portal Entry</div>
+          <h3>Operator Logs into the National PUC Portal</h3>
+          <p>The PUC center operator opens <strong>https://puc.parivahan.gov.in/puc/</strong> — the official National Register of Motor Vehicles PUC portal. The operator enters their credentials and authenticates with an OTP sent to their registered mobile number. This is a government-controlled system and every test is recorded centrally.</p>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-num">2</div>
+        <div class="step-content glass">
+          <div class="step-tag">Vehicle Identification</div>
+          <h3>Vehicle Registration Number Entry</h3>
+          <p>The operator types your vehicle's registration number (e.g., OR02BV9194) into the portal. The system automatically fetches vehicle details from VAHAN database — owner name, vehicle type, manufacturing year, fuel type, and Bharat Stage emission norm. This pre-populates the certificate data.</p>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-num">3</div>
+        <div class="step-content glass">
+          <div class="step-tag">OTP Verification</div>
+          <h3>Vehicle Owner OTP Confirmation</h3>
+          <p>An OTP is sent to the mobile number linked with the vehicle's registration in the VAHAN database. The owner (or the operator on behalf of the owner) enters this OTP to confirm the vehicle's identity. This step prevents fraudulent testing of vehicles that are not physically present.</p>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-num">4</div>
+        <div class="step-content glass">
+          <div class="step-tag">Photo Documentation</div>
+          <h3>Vehicle Photo with Number Plate</h3>
+          <p>A photograph of the vehicle showing the registration plate clearly is captured at the center. The image must be at least 60mm x 30mm as per specifications. This photo is uploaded to the portal and permanently linked to the test record — providing visual proof that the tested vehicle matches the registered number plate.</p>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-num">5</div>
+        <div class="step-content glass">
+          <div class="step-tag">Engine Warm-Up</div>
+          <h3>Vehicle Engine Started & Warmed Up</h3>
+          <p>The vehicle's engine is started and allowed to warm up for 3–5 minutes. This is critical — a cold engine produces inaccurate emission readings, as unburnt fuel in a cold combustion chamber raises HC and CO. The engine must reach operating temperature to give a true emission picture. The transmission should be in neutral.</p>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-num">6</div>
+        <div class="step-content glass">
+          <div class="step-tag">Probe Insertion</div>
+          <h3>Gas Analyser Probe Inserted into Exhaust Pipe</h3>
+          <p>The operator inserts the flexible metallic probe of the PUC gas analyzer machine into the vehicle's exhaust tail pipe. For diesel vehicles, the opacity probe is placed at the exhaust exit. The probe must be inserted at least 30 cm deep to capture a representative exhaust gas sample, not ambient air. A good probe seal minimises dilution error.</p>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-num">7</div>
+        <div class="step-content glass">
+          <div class="step-tag">Throttle Test</div>
+          <h3>Accelerator Applied — Exhaust Gas Flows to Machine</h3>
+          <p>For petrol vehicles, the operator performs an idle test first (engine at normal idle RPM), then a high-idle test (engine revved to 2,500 ± 200 RPM for 30 seconds). Pressing the accelerator increases exhaust gas flow and RPM, pushing concentrated exhaust through the probe into the analyzer. For diesel vehicles, the operator performs a free acceleration test — pedal pressed to floor quickly and held for a few seconds — to generate maximum smoke for opacity measurement.</p>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-num">8</div>
+        <div class="step-content glass">
+          <div class="step-tag">Machine Analysis</div>
+          <h3>Analyser Measures Gases — Electrochemical Sensors</h3>
+          <p>The exhaust sample passes through the analyser's internal sensing chambers. A Non-Dispersive Infrared (NDIR) sensor measures CO and CO₂ by detecting how much infrared light these molecules absorb. A flame ionisation detector (FID) or heated semiconductor sensor measures Hydrocarbons (THC/HC). An electrochemical cell measures O₂ concentration. Lambda (λ) is calculated as the ratio of actual air used to stoichiometric air required. For diesel, a photoelectric opacity meter measures light absorption through the smoke column in m⁻¹.</p>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-num">9</div>
+        <div class="step-content glass">
+          <div class="step-tag">Pass/Fail Decision</div>
+          <h3>Readings Compared Against Emission Limits</h3>
+          <p>The analyser transmits measured values to the portal software. The system automatically compares each reading against the prescribed emission limits for the vehicle's BS standard. If all pollutants are within limits → PASS. If any single reading exceeds its limit → FAIL. The certificate Form 59 displays the emission limit in Column 4 and the measured value in Column 5. You must compare these yourself — the certificate does not print "PASS" or "FAIL" in text.</p>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-num">10</div>
+        <div class="step-content glass">
+          <div class="step-tag">Certificate Generation</div>
+          <h3>PUC Certificate Generated & Validity Assigned</h3>
+          <p>Upon passing, the system generates Form 59 with a unique Certificate Serial Number (e.g., OR00201260004437), the test date and time, and a validity date (6 months for BS-I/II/III, 1 year for BS-IV/VI from the test time). A QR code is embedded linking to the national PUC database for verification. The operator's PUC Code and GSTIN are recorded. The fee (₹118 inclusive of GST) is collected. For a failed test, no validity date appears — the section simply remains blank.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE TEST SIMULATION -->
+<section id="live-test">
+  <div class="section-label">Interactive Simulation</div>
+  <h2 class="section-title">Live <span class="green">PUC Test</span> Simulation</h2>
+  <p style="font-size:17px;color:var(--text-soft);max-width:680px;line-height:1.7;margin-top:16px;">
+    Experience a PUC test exactly as it happens — step by step, in real time. Click the button and watch the entire process unfold.
+  </p>
+
+  <div class="sim-container">
+    <div class="sim-header">
+      <div>
+        <h2>PUC Testing Station — PIKAKI Center</h2>
+        <p>Interactive simulation of the full PUC testing process</p>
+      </div>
+      <div class="live-badge"><div class="live-dot"></div> LIVE SIMULATION</div>
+    </div>
+
+    <div class="sim-body">
+
+      <!-- Stage 0: Start -->
+      <div class="sim-stage active" id="stage-0">
+        <div style="text-align:center;padding:40px 20px;">
+          <div style="font-size:80px;margin-bottom:20px;animation:vehiclePulse 3s infinite">🚗</div>
+          <h3 class="stage-heading">Ready to Begin PUC Test?</h3>
+          <p class="stage-sub">You are about to experience a complete, animated PUC emission test — from portal login to certificate generation. The simulation shows exactly what happens at a real testing center like PIKAKI.</p>
+          <button class="btn-start" onclick="startSimulation()">
+            ▶ Start PUC Test Simulation
+          </button>
+        </div>
+      </div>
+
+      <!-- Stage 1: Portal Login -->
+      <div class="sim-stage" id="stage-1">
+        <div class="stage-progress" id="progress-bar"></div>
+        <h3 class="stage-heading">Step 1 — Operator Portal Login</h3>
+        <p class="stage-sub">The operator opens the official National PUC portal (puc.parivahan.gov.in) and enters credentials. Watch the vehicle number being typed in real time.</p>
+        <div class="portal-screen">
+          <div class="portal-bar">
+            <div class="portal-dots">
+              <span style="background:#ff5f57"></span>
+              <span style="background:#ffbd2e"></span>
+              <span style="background:#28c840"></span>
+            </div>
+            <div class="portal-url">🔒 puc.parivahan.gov.in/puc/</div>
+          </div>
+          <div class="portal-content">
+            <div class="gov-header">
+              <div class="gov-logo">🇮🇳</div>
+              <div>
+                <h4>Pollution Under Control Portal</h4>
+                <p>Ministry of Road Transport & Highways, GoI</p>
+              </div>
+            </div>
+            <div class="input-group">
+              <label>VEHICLE REGISTRATION NUMBER</label>
+              <input class="sim-input" id="reg-input" value="" readonly placeholder="Enter registration number...">
+            </div>
+            <div class="input-group">
+              <label>OPERATOR ID</label>
+              <input class="sim-input" id="op-input" value="OR0020126" style="border-color:#27ae60;background:#f0fff4" readonly>
+            </div>
+            <div id="portal-btn-area">
+              <div style="font-size:13px;color:var(--text-soft);margin-bottom:10px;font-style:italic;" id="typing-status">Typing vehicle number...</div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:20px;text-align:center;">
+          <button class="next-btn" id="btn-next-1" onclick="goStage(2)" style="display:none">Next: OTP Verification →</button>
+        </div>
+      </div>
+
+      <!-- Stage 2: OTP -->
+      <div class="sim-stage" id="stage-2">
+        <div class="stage-progress" id="progress-bar-2"></div>
+        <h3 class="stage-heading">Step 2 — OTP Verification</h3>
+        <p class="stage-sub">An OTP is sent to the mobile number ending in ••••6500 linked with registration OR02BV9194. This confirms the vehicle is physically present at the center.</p>
+        <div class="otp-container glass">
+          <div class="otp-phone">📱</div>
+          <p style="font-size:15px;font-weight:600;color:var(--text-dark);">OTP sent to ••••••6500</p>
+          <p style="font-size:13px;color:var(--text-soft);margin-top:6px;">Valid for 5 minutes</p>
+          <div class="otp-boxes" id="otp-boxes">
+            <div class="otp-box" id="otp-0">–</div>
+            <div class="otp-box" id="otp-1">–</div>
+            <div class="otp-box" id="otp-2">–</div>
+            <div class="otp-box" id="otp-3">–</div>
+            <div class="otp-box" id="otp-4">–</div>
+            <div class="otp-box" id="otp-5">–</div>
+          </div>
+          <p id="otp-status" style="font-size:13px;color:var(--text-soft);margin-top:4px;">Awaiting OTP...</p>
+          <button class="next-btn" id="btn-next-2" onclick="goStage(3)" style="display:none;margin-top:16px">Next: Vehicle Photo →</button>
+        </div>
+      </div>
+
+      <!-- Stage 3: Camera / Photo -->
+      <div class="sim-stage" id="stage-3">
+        <div class="stage-progress" id="progress-bar-3"></div>
+        <h3 class="stage-heading">Step 3 — Vehicle Photo with Number Plate</h3>
+        <p class="stage-sub">A photograph of the vehicle with the registration plate clearly visible is captured. The portal requires a minimum 60mm × 30mm image. The system scans and confirms the plate number.</p>
+        <div class="camera-container">
+          <div style="font-size:13px;font-weight:700;color:var(--text-soft);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">📷 Live Camera — PUC Station</div>
+          <div class="camera-viewport">
+            <div class="cam-scan">
+              <div class="cam-vehicle">🚗</div>
+            </div>
+            <div class="cam-overlay">
+              <div class="scan-line" id="scan-line"></div>
+              <div class="corner-tl"></div>
+              <div class="corner-tr"></div>
+              <div class="corner-bl"></div>
+              <div class="corner-br"></div>
+            </div>
+            <div class="plate-detected" id="plate-detected">✓ OR02BV9194 DETECTED</div>
+          </div>
+          <div id="cam-status" style="font-size:14px;font-weight:600;color:var(--text-soft);text-align:center;">Scanning registration plate...</div>
+          <button class="next-btn" id="btn-next-3" onclick="goStage(4)" style="display:none;margin-top:16px">Next: Engine Warm-Up →</button>
+        </div>
+      </div>
+
+      <!-- Stage 4: Engine + Probe -->
+      <div class="sim-stage" id="stage-4">
+        <div class="stage-progress" id="progress-bar-4"></div>
+        <h3 class="stage-heading">Step 4 — Engine Start, Warm-Up & Probe Insertion</h3>
+        <p class="stage-sub">The vehicle engine is started and warmed up for accurate readings. The analyser probe is then inserted into the exhaust tail pipe. Watch the smoke flowing from the exhaust as the probe goes in.</p>
+        <div class="probe-stage">
+          <div class="exhaust-animation">
+            <div class="smoke-particles" id="smoke-area"></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:20px;width:100%">
+              <div style="text-align:center;color:rgba(255,255,255,0.6);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px" id="probe-status-text">Engine warming up...</div>
+              <div style="display:flex;align-items:center;gap:0;position:relative">
+                <span style="font-size:90px;line-height:1;transform:scaleX(-1);filter:drop-shadow(0 8px 20px rgba(0,0,0,0.5))">🚗</span>
+                <div style="position:relative;margin-left:0px">
+                  <div style="width:80px;height:22px;background:linear-gradient(to bottom,#555,#333,#222);border-radius:0 14px 14px 0;position:relative;display:flex;align-items:center;">
+                    <div id="probe-elem" style="width:0px;height:12px;background:linear-gradient(to right,#c0392b,#e74c3c,#bdc3c7);border-radius:0 8px 8px 0;position:absolute;right:-0px;top:50%;transform:translateY(-50%);transition:width 2s ease,right 2s ease;box-shadow:0 0 14px rgba(231,76,60,0.8)"></div>
+                  </div>
+                </div>
+              </div>
+              <div id="rpm-display" style="background:rgba(46,204,113,0.1);border:1px solid rgba(46,204,113,0.3);border-radius:10px;padding:12px 24px;font-family:monospace;color:var(--green-mid);font-size:18px;font-weight:700;opacity:0;transition:opacity 0.5s">
+                ENGINE RPM: <span id="rpm-val">800</span>
+              </div>
+            </div>
+          </div>
+          <div id="probe-next-area" style="text-align:center;display:none;margin-top:16px">
+            <div style="background:rgba(46,204,113,0.1);border:2px solid rgba(46,204,113,0.25);border-radius:14px;padding:14px 20px;margin-bottom:16px;font-size:14px;font-weight:600;color:var(--green-primary)">
+              ✅ Probe inserted — Accelerating to 2,500 RPM for high-idle test
+            </div>
+            <button class="next-btn" onclick="goStage(5)">Next: Gas Analysis →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stage 5: Analysis -->
+      <div class="sim-stage" id="stage-5">
+        <div class="stage-progress" id="progress-bar-5"></div>
+        <h3 class="stage-heading">Step 5 — Real-Time Gas Analysis</h3>
+        <p class="stage-sub">The analyser reads exhaust gas composition. Sensors measure Carbon Monoxide, Hydrocarbons, Lambda, and Smoke Density. Watch the values building live on the machine display.</p>
+        <div class="analysis-container">
+          <div class="analyzer-machine">
+            <div class="machine-display">
+              <div class="disp-title">◉ PUC ANALYSER — LIVE READINGS — OR02BV9194</div>
+              <div class="reading-row">
+                <span class="reading-name">Carbon Monoxide (CO)</span>
+                <div class="reading-bar"><div class="reading-fill safe" id="bar-co" style="width:0%"></div></div>
+                <span class="reading-value" id="val-co">0.00 %</span>
+              </div>
+              <div class="reading-row">
+                <span class="reading-name">Hydrocarbon (HC)</span>
+                <div class="reading-bar"><div class="reading-fill safe" id="bar-hc" style="width:0%"></div></div>
+                <span class="reading-value" id="val-hc">0 ppm</span>
+              </div>
+              <div class="reading-row">
+                <span class="reading-name">Lambda (λ)</span>
+                <div class="reading-bar"><div class="reading-fill safe" id="bar-lam" style="width:0%"></div></div>
+                <span class="reading-value" id="val-lam">0.00</span>
+              </div>
+              <div class="reading-row">
+                <span class="reading-name">Smoke Density</span>
+                <div class="reading-bar"><div class="reading-fill safe" id="bar-sm" style="width:0%"></div></div>
+                <span class="reading-value" id="val-sm">0.00 m⁻¹</span>
+              </div>
+            </div>
+            <div class="analysis-log" id="analysis-log">
+              <div class="log-line green">[ INIT ] PUC Analyser v4.2.1 online...</div>
+            </div>
+          </div>
+          <div id="analysis-next" style="text-align:center;display:none;margin-top:16px">
+            <button class="next-btn" onclick="goStage(6)">Generate Certificate →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stage 6: Certificate -->
+      <div class="sim-stage" id="stage-6">
+        <div class="stage-progress" id="progress-bar-6"></div>
+        <h3 class="stage-heading">Step 6 — PUC Certificate Generated</h3>
+        <p class="stage-sub">Emission values are within BS-III limits. A valid Form 59 certificate is generated with 6 months validity. The certificate is system-generated through the national register — no manual signature required.</p>
+        <div class="result-container">
+          <div class="validity-box pass-box">
+            <div class="v-icon">✅</div>
+            <div class="v-text">
+              <h4>Test Passed — Certificate Valid</h4>
+              <p>All emission values are within the prescribed BS-III limits. Certificate validity: <strong>6 months from 07/03/2026</strong> → valid until <strong>06/09/2026</strong>. Smoke density measured at 1.67 m⁻¹ against a limit of 2.45 m⁻¹ — well within acceptable range.</p>
+            </div>
+          </div>
+          <div class="certificate-card">
+            <div class="cert-header">
+              <div class="form-num">Form 59 — Rule 115(2) CMVR</div>
+              <h3>Pollution Under Control Certificate</h3>
+              <div class="govt">Authorised by Government of Odisha</div>
+            </div>
+            <div class="cert-body">
+              <div class="cert-row"><span class="label">Certificate SL. No.</span><span class="value">OR00201260004437</span></div>
+              <div class="cert-row"><span class="label">Registration No.</span><span class="value">OR02BV9194</span></div>
+              <div class="cert-row"><span class="label">Date of Test</span><span class="value">07/03/2026, 10:30:40 AM</span></div>
+              <div class="cert-row"><span class="label">Valid Until</span><span class="value pass">06/09/2026</span></div>
+              <div class="cert-row"><span class="label">Emission Norms</span><span class="value">BHARAT STAGE III</span></div>
+              <div class="cert-row"><span class="label">Fuel Type</span><span class="value">DIESEL</span></div>
+              <div class="cert-row"><span class="label">Manufacturing</span><span class="value">December 2011</span></div>
+              <div class="cert-row"><span class="label">MIL Observation</span><span class="value pass">No Fault Detected</span></div>
+              <div class="cert-row"><span class="label">Fees Paid</span><span class="value">₹118.00 (incl. GST)</span></div>
+              <div class="cert-row"><span class="label">PUC Operator</span><span class="value">PIKAKI POLLUTION TESTING CENTER</span></div>
+              <table class="cert-emission-table">
+                <tr><th>Pollutant</th><th>Unit</th><th>Limit</th><th>Measured</th><th>Status</th></tr>
+                <tr><td>Smoke Density</td><td>m⁻¹</td><td>2.45</td><td style="color:var(--pass);font-weight:700">1.67</td><td><span class="status-badge pass">WITHIN LIMIT</span></td></tr>
+                <tr><td>Lambda (λ)</td><td>—</td><td>1 ± 0.03</td><td style="color:var(--pass);font-weight:700">0.98</td><td><span class="status-badge pass">WITHIN LIMIT</span></td></tr>
+              </table>
+            </div>
+            <div class="cert-footer">
+              This PUC certificate is system generated through the national register of motor vehicles and does not require any signature. | PIKAKI POLLUTION TESTING CENTER | PUC Code: OR0020126 | GSTIN: 21AIVPP4748H1ZT
+            </div>
+          </div>
+          <div style="text-align:center">
+            <button class="reset-btn" onclick="resetSimulation()">↺ Run Simulation Again</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end sim-body -->
+  </div><!-- end sim-container -->
+</section>
+
+<!-- GAS INFO -->
+<section id="gas-info">
+  <div class="gas-inner">
+    <div class="section-label">Exhaust Gases Explained</div>
+    <h2 class="section-title">What Gases Are <span class="green">Measured?</span></h2>
+    <p style="font-size:17px;color:var(--text-soft);max-width:680px;line-height:1.7;margin-top:16px;">
+      Every gas that exits your exhaust pipe tells a story about your engine. Here is what each pollutant is, how dangerous it is, and how it contributes to climate change.
+    </p>
+
+    <div class="gas-grid">
+
+      <div class="gas-card glass co reveal">
+        <div class="gas-symbol">CO</div>
+        <div class="gas-name">Carbon Monoxide</div>
+        <div class="gas-desc">Formed when fuel burns incompletely due to insufficient oxygen. Colourless, odourless, and lethal — it displaces oxygen in red blood cells, causing poisoning even at low concentrations. High CO means rich fuel mixture or engine misfires.</div>
+        <div class="gas-danger">
+          <span class="danger-label">Health Risk</span>
+          <div class="danger-meter"><div class="danger-fill" style="width:92%;background:#e74c3c"></div></div>
+        </div>
+        <div class="gas-danger">
+          <span class="danger-label">Climate Impact</span>
+          <div class="danger-meter"><div class="danger-fill" style="width:55%;background:#e67e22"></div></div>
+        </div>
+        <div class="gas-global"><strong>Climate Link:</strong> CO reacts in the atmosphere to form CO₂, a primary greenhouse gas. It also extends the lifetime of methane by reacting with OH radicals, indirectly warming the planet. Global transport emits ~1.2 billion tonnes of CO annually.</div>
+        <div class="gas-limit">BS-III Petrol Idle Limit: 3.5% | High-idle: 2.5%</div>
+      </div>
+
+      <div class="gas-card glass hc reveal">
+        <div class="gas-symbol">HC</div>
+        <div class="gas-name">Hydrocarbons (THC)</div>
+        <div class="gas-desc">Unburnt fuel molecules that escape the combustion chamber. They react with NOₓ in sunlight to form ground-level ozone and photochemical smog — a toxic brownish haze visible over cities. Also includes carcinogenic compounds like benzene.</div>
+        <div class="gas-danger">
+          <span class="danger-label">Health Risk</span>
+          <div class="danger-meter"><div class="danger-fill" style="width:80%;background:#e67e22"></div></div>
+        </div>
+        <div class="gas-danger">
+          <span class="danger-label">Climate Impact</span>
+          <div class="danger-meter"><div class="danger-fill" style="width:72%;background:#e67e22"></div></div>
+        </div>
+        <div class="gas-global"><strong>Climate Link:</strong> Volatile organic compounds (VOCs) in exhaust react with NOₓ to form tropospheric ozone — a potent greenhouse gas. Benzene and formaldehyde are classified as Group 1 carcinogens by the IARC.</div>
+        <div class="gas-limit">BS-III Petrol Idle Limit: 1200 ppm | High-idle: 600 ppm</div>
+      </div>
+
+      <div class="gas-card glass nox reveal">
+        <div class="gas-symbol">NO<sub>x</sub></div>
+        <div class="gas-name">Nitrogen Oxides</div>
+        <div class="gas-desc">Formed when nitrogen and oxygen in air react at very high combustion temperatures. NOₓ causes acid rain (nitric acid), respiratory inflammation, and combines with HCs to form smog. Diesel engines produce particularly high NOₓ.</div>
+        <div class="gas-danger">
+          <span class="danger-label">Health Risk</span>
+          <div class="danger-meter"><div class="danger-fill" style="width:88%;background:#9b59b6"></div></div>
+        </div>
+        <div class="gas-danger">
+          <span class="danger-label">Climate Impact</span>
+          <div class="danger-meter"><div class="danger-fill" style="width:82%;background:#9b59b6"></div></div>
+        </div>
+        <div class="gas-global"><strong>Climate Link:</strong> N₂O (nitrous oxide), a NOₓ species, has a Global Warming Potential 273× higher than CO₂ over 100 years. NOₓ also depletes stratospheric ozone, allowing more UV radiation to reach Earth's surface.</div>
+        <div class="gas-limit">Measured indirectly via Lambda sensor in PUC testing</div>
+      </div>
+
+      <div class="gas-card glass co2 reveal">
+        <div class="gas-symbol">CO<sub>2</sub></div>
+        <div class="gas-name">Carbon Dioxide</div>
+        <div class="gas-desc">The primary product of complete, efficient combustion. High CO₂ means the engine is burning fuel well — but all this CO₂ is the main driver of climate change. Every litre of petrol burned produces ~2.3 kg of CO₂; diesel produces ~2.68 kg per litre.</div>
+        <div class="gas-danger">
+          <span class="danger-label">Health Risk</span>
+          <div class="danger-meter"><div class="danger-fill" style="width:20%;background:#27ae60"></div></div>
+        </div>
+        <div class="gas-danger">
+          <span class="danger-label">Climate Impact</span>
+          <div class="danger-meter"><div class="danger-fill" style="width:95%;background:#e74c3c"></div></div>
+        </div>
+        <div class="gas-global"><strong>Climate Link:</strong> CO₂ is the benchmark greenhouse gas (GWP = 1). Transport accounts for ~16% of global CO₂ emissions. India's vehicles emit ~330 million tonnes of CO₂/year. Atmospheric CO₂ has risen from 280 ppm (pre-industrial) to over 420 ppm today — trapping heat and raising global temperatures.</div>
+        <div class="gas-limit">Not directly tested in PUC — used as reference for Lambda</div>
+      </div>
+
+      <div class="gas-card glass pm reveal">
+        <div class="gas-symbol">PM</div>
+        <div class="gas-name">Particulate Matter (Smoke)</div>
+        <div class="gas-desc">Tiny solid and liquid particles in diesel exhaust. PM2.5 (particles under 2.5 microns) penetrate deep into lungs and bloodstream, causing cardiovascular and pulmonary disease. In PUC testing, smoke density measures the opacity of diesel exhaust using a light absorption coefficient.</div>
+        <div class="gas-danger">
+          <span class="danger-label">Health Risk</span>
+          <div class="danger-meter"><div class="danger-fill" style="width:96%;background:#e74c3c"></div></div>
+        </div>
+        <div class="gas-danger">
+          <span class="danger-label">Climate Impact</span>
+          <div class="danger-meter"><div class="danger-fill" style="width:78%;background:#7f8c8d"></div></div>
+        </div>
+        <div class="gas-global"><strong>Climate Link:</strong> Black carbon (soot) from diesel is the second-largest contributor to global warming after CO₂. It deposits on Arctic ice and glaciers, reducing albedo and accelerating melting. PM2.5 causes ~7 million premature deaths worldwide annually (WHO data). In PUC, measured as light absorption in m⁻¹.</div>
+        <div class="gas-limit">BS-III Diesel: 2.45 m⁻¹ | BS-IV: 1.61 m⁻¹ | BS-VI: 0.8 m⁻¹</div>
+      </div>
+
+      <div class="gas-card glass lambda reveal">
+        <div class="gas-symbol">λ</div>
+        <div class="gas-name">Lambda (Air-Fuel Ratio)</div>
+        <div class="gas-desc">Lambda (λ) measures the ratio of actual air supplied to the engine versus the theoretical air needed for perfect combustion (stoichiometric ratio). λ = 1 means perfect burn. λ &lt; 1 (rich mixture) → high CO and HC. λ &gt; 1 (lean mixture) → high NOₓ and potential misfire.</div>
+        <div class="gas-danger">
+          <span class="danger-label">Health Risk</span>
+          <div class="danger-meter"><div class="danger-fill" style="width:35%;background:#27ae60"></div></div>
+        </div>
+        <div class="gas-danger">
+          <span class="danger-label">Climate Impact</span>
+          <div class="danger-meter"><div class="danger-fill" style="width:50%;background:#f39c12"></div></div>
+        </div>
+        <div class="gas-global"><strong>Why It Matters:</strong> Lambda is the master indicator of combustion quality. If λ is out of the 1 ± 0.03 window, it signals a faulty oxygen sensor, clogged injector, or malfunctioning ECU — all of which dramatically increase harmful emissions. A properly tuned engine at λ = 1 produces the least pollution.</div>
+        <div class="gas-limit">PUC Limit: λ = 1 ± 0.03 (i.e., 0.97 to 1.03)</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EMISSION NORMS -->
+<section id="emission-norms">
+  <div class="section-label">Bharat Stage Standards</div>
+  <h2 class="section-title">Emission <span class="green">Norms & Validity</span></h2>
+  <p style="font-size:17px;color:var(--text-soft);max-width:680px;line-height:1.7;margin-top:16px;">
+    India follows Bharat Stage (BS) emission standards modelled on Euro norms. Your vehicle's BS rating determines both the emission limits it must meet and the PUC certificate validity period.
+  </p>
+
+  <div class="norms-grid">
+    <div class="norm-card glass bs1 reveal">
+      <span class="norm-tag">BS-I</span>
+      <h3>Bharat Stage I</h3>
+      <div class="year">Introduced: 2000 | Euro 1 equivalent</div>
+      <p>Basic emission controls. Very high permissible limits by modern standards. Vehicles manufactured before 2005 typically fall under BS-I or BS-II.</p>
+      <div class="norm-validity">📅 PUC Validity: 6 Months</div>
+    </div>
+    <div class="norm-card glass bs2 reveal">
+      <span class="norm-tag">BS-II</span>
+      <h3>Bharat Stage II</h3>
+      <div class="year">Introduced: 2001 (metro cities) / 2005 (nationwide) | Euro 2 equivalent</div>
+      <p>Tighter controls on HC and CO. Required catalytic converters on petrol vehicles. Significant improvement over BS-I.</p>
+      <div class="norm-validity">📅 PUC Validity: 6 Months</div>
+    </div>
+    <div class="norm-card glass bs3 reveal">
+      <span class="norm-tag">BS-III</span>
+      <h3>Bharat Stage III</h3>
+      <div class="year">Introduced: 2005 (metro) / 2010 (all India) | Euro 3 equivalent</div>
+      <p>Required electronic fuel injection for petrol, EGR for diesel. Lambda window introduced. Stricter HC, CO, NOₓ limits. The vehicle in this certificate (OR02BV9194, Dec 2011) is BS-III diesel.</p>
+      <div class="norm-validity">📅 PUC Validity: 6 Months</div>
+    </div>
+    <div class="norm-card glass bs4 reveal">
+      <span class="norm-tag">BS-IV</span>
+      <h3>Bharat Stage IV</h3>
+      <div class="year">Introduced: 2010 (metro) / 2017 (all India) | Euro 4 equivalent</div>
+      <p>On-Board Diagnostics (OBD-I) mandatory. Much tighter NOₓ and PM limits. Diesel particulate filters became common. Fuel sulphur reduced to 50 ppm. India leapfrogged BS-V directly to BS-VI.</p>
+      <div class="norm-validity">📅 PUC Validity: 1 Year</div>
+    </div>
+    <div class="norm-card glass bs6 reveal">
+      <span class="norm-tag">BS-VI</span>
+      <h3>Bharat Stage VI</h3>
+      <div class="year">Introduced: April 1, 2020 | Euro 6 equivalent</div>
+      <p>Revolutionary leap — BS-VI reduced diesel NOₓ by 68% and petrol NOₓ by 25% compared to BS-IV. OBD-II mandatory. Real Driving Emissions (RDE) testing introduced. Fuel sulphur down to 10 ppm. Particulate filter mandatory for diesels.</p>
+      <div class="norm-validity">📅 PUC Validity: 1 Year</div>
+    </div>
+    <div class="norm-card glass bs6e reveal">
+      <span class="norm-tag">BS-VI Phase 2</span>
+      <h3>BS-VI Phase 2 (OBD-2B)</h3>
+      <div class="year">Introduced: April 1, 2023 | Enhanced Euro 6d</div>
+      <p>Advanced On-Board Diagnostics (OBD-2B) with remote monitoring. Stricter RDE requirements covering more driving conditions. Connected vehicles can transmit emissions data. India is now aligned with the world's cleanest vehicle standards.</p>
+      <div class="norm-validity">📅 PUC Validity: 1 Year</div>
+    </div>
+  </div>
+
+  <div class="glass reveal" style="border-radius:20px;padding:32px;margin-top:28px;background:rgba(255,193,7,0.05);border:2px solid rgba(255,193,7,0.2)">
+    <h3 style="font-size:20px;font-weight:800;color:var(--text-dark);margin-bottom:12px">⚠️ How to Read Your Certificate — Pass vs. Fail</h3>
+    <p style="font-size:15px;color:var(--text-soft);line-height:1.75">
+      Form 59 does not print the words "PASS" or "FAIL." Instead, look at Column 4 (Emission Limit) and Column 5 (Measured Value) in the table. If every measured value in Column 5 is less than or equal to the limit in Column 4, your vehicle has passed. If any single measured value exceeds its limit — even by a small amount — the test is failed. In a failed test, the <strong style="color:var(--text-dark)">Validity upto date field will be blank or missing</strong> — this is the clearest sign of failure.
+    </p>
+  </div>
+</section>
+
+<!-- FAILED PRECAUTIONS -->
+<section id="failed-precautions">
+  <div class="fail-inner">
+    <div class="section-label">If You Failed</div>
+    <h2 class="section-title">PUC <span style="color:#e74c3c">Failed?</span><br>Here's What To Do</h2>
+    <p style="font-size:17px;color:var(--text-soft);max-width:680px;line-height:1.7;margin-top:16px;">
+      A failed PUC is your engine sending you a distress signal. Here is a complete action plan — what to do immediately, what to fix, and how to prevent future failures.
+    </p>
+
+    <div class="fail-alert-header glass reveal">
+      <div class="fail-alert-icon">🚨</div>
+      <div>
+        <h3>Do Not Drive Until Resolved</h3>
+        <p>Driving with a failed PUC or without a valid certificate is a legal offence under Section 190(2) of the Motor Vehicles Act, punishable with fines up to ₹2,000 and police action. Additionally, a failed PUC means your vehicle is emitting pollutants above safe limits — harmful to you, your family, and the environment. Address the cause before retesting.</p>
+      </div>
+    </div>
+
+    <div class="precautions-grid">
+
+      <div class="precaution-card glass priority reveal">
+        <div class="prec-num">01</div>
+        <h4>🔧 Visit an Authorised Service Center Immediately</h4>
+        <p>Do not delay. Take your vehicle to an authorised dealership service center or a certified mechanic. Show them the failed PUC values — the measured readings and the limits. A trained technician can immediately diagnose the root cause from the failed emission parameter.</p>
+        <div class="prec-tip">⚡ Priority Action: Do this before your next PUC retest. There is no limit on retests, but each test incurs the full fee. Fixing the cause is cheaper than repeated retesting.</div>
+      </div>
+
+      <div class="precaution-card glass reveal">
+        <div class="prec-num">02</div>
+        <h4>🪣 Engine Oil Change</h4>
+        <p>Old, degraded engine oil is a common cause of excess smoke and high HC readings. Worn oil passes through piston rings and burns in the combustion chamber, producing blue-grey smoke and raising HC and PM values significantly. Change engine oil and filter if overdue.</p>
+        <div class="prec-tip">💡 Check your oil: wipe the dipstick — black, gritty oil means it's overdue. Fresh oil is amber/golden. Change recommended every 5,000–10,000 km depending on vehicle and oil grade.</div>
+      </div>
+
+      <div class="precaution-card glass reveal">
+        <div class="prec-num">03</div>
+        <h4>🌬️ Air Filter Replacement</h4>
+        <p>A clogged air filter starves the engine of oxygen, forcing a rich (fuel-heavy) air-fuel mixture. This incomplete combustion is the most common reason for high CO and HC readings. Replacing a blocked air filter is inexpensive and often instantly resolves a failed PUC test.</p>
+        <div class="prec-tip">💡 Air filters should be inspected every 15,000 km and replaced every 30,000–40,000 km or when visibly clogged with dust and debris — particularly important in Odisha's dusty conditions.</div>
+      </div>
+
+      <div class="precaution-card glass reveal">
+        <div class="prec-num">04</div>
+        <h4>⛽ Fuel Injector Cleaning / Replacement</h4>
+        <p>Clogged or malfunctioning fuel injectors spray fuel unevenly — some cylinders get too much, others too little. This causes incomplete combustion, high HC, high CO, and a rough-running engine. Injector cleaning (professional ultrasonic cleaning) or replacement resolves this.</p>
+        <div class="prec-tip">💡 Signs of injector problems: rough idle, poor fuel economy, engine hesitation, dark exhaust smoke. Professional injector cleaning costs ₹500–2,000; replacement ₹2,000–8,000 per injector depending on vehicle.</div>
+      </div>
+
+      <div class="precaution-card glass reveal">
+        <div class="prec-num">05</div>
+        <h4>🔋 Oxygen Sensor Check (Petrol/CNG vehicles)</h4>
+        <p>The oxygen (O₂) sensor monitors exhaust gases and tells the ECU how to adjust the air-fuel ratio. A faulty O₂ sensor causes incorrect Lambda readings and can dramatically increase CO and HC. Lambda outside 1 ± 0.03 on your failed certificate almost certainly points to an O₂ sensor issue.</p>
+        <div class="prec-tip">💡 O₂ sensors typically last 60,000–100,000 km. Replacement costs ₹1,500–6,000. A faulty O₂ sensor also causes poor fuel economy — fixing it pays for itself in fuel savings.</div>
+      </div>
+
+      <div class="precaution-card glass reveal">
+        <div class="prec-num">06</div>
+        <h4>🏎️ Spark Plug Inspection (Petrol Vehicles)</h4>
+        <p>Worn or fouled spark plugs cause misfires — unburnt fuel exits the cylinder directly into the exhaust. This is the most direct cause of skyrocketing HC values. Spark plugs are cheap (₹100–500 each) and should be the first thing checked after a high-HC failure.</p>
+        <div class="prec-tip">💡 Replace spark plugs every 30,000 km for copper-tipped plugs, every 60,000 km for platinum/iridium plugs. A four-cylinder engine has four spark plugs — replace all at once.</div>
+      </div>
+
+      <div class="precaution-card glass reveal">
+        <div class="prec-num">07</div>
+        <h4>🛡️ Catalytic Converter Check</h4>
+        <p>The catalytic converter converts CO, HC, and NOₓ into harmless CO₂, water, and N₂. A damaged, clogged, or stolen catalytic converter will cause catastrophic failures across all emission parameters. This is serious — replacement is expensive (₹15,000–80,000) but non-negotiable for compliance and health.</p>
+        <div class="prec-tip">💡 Symptoms of a failed cat: rattling exhaust, rotten egg smell (H₂S), dramatic drop in fuel efficiency, check engine light. Do not use leaded fuel or silicon-containing oil additives — they poison the catalyst permanently.</div>
+      </div>
+
+      <div class="precaution-card glass priority reveal">
+        <div class="prec-num">08</div>
+        <h4>📋 For Diesel — Engine Tuning & DPF Check</h4>
+        <p>High smoke density (Bosch smoke opacity > limit) in diesel vehicles indicates over-fuelling, a faulty injector pump, blocked Diesel Particulate Filter (DPF on BS-IV/VI), or worn piston rings. A diesel engine service including injector calibration on a pump test bench is essential. Never remove or bypass the DPF — it is illegal.</p>
+        <div class="prec-tip">💡 Pre-test tip: Run the diesel vehicle on the highway at high RPM for 30 minutes before your PUC test — this burns off accumulated soot from the DPF. This is called a "DPF regeneration run." Avoid testing a cold diesel engine.</div>
+      </div>
+
+    </div>
+
+    <div class="glass reveal" style="border-radius:20px;padding:32px;margin-top:28px;background:rgba(39,174,96,0.05);border:2px solid rgba(39,174,96,0.2)">
+      <h3 style="font-size:20px;font-weight:800;color:var(--text-dark);margin-bottom:12px">✅ Prevention: Keep Your Vehicle PUC-Ready Year Round</h3>
+      <p style="font-size:15px;color:var(--text-soft);line-height:1.8">
+        <strong style="color:var(--text-dark)">1. Follow the service schedule</strong> religiously — oil, filter, spark plugs, and injectors on time.<br>
+        <strong style="color:var(--text-dark)">2. Use quality fuel</strong> — fill only at reputable pumps. Adulterated fuel deposits varnish on injectors and increases all emission readings.<br>
+        <strong style="color:var(--text-dark)">3. Warm up before testing</strong> — never PUC-test a cold engine. Drive for 10–15 minutes to reach operating temperature.<br>
+        <strong style="color:var(--text-dark)">4. Avoid extended idling</strong> — prolonged idling causes carbon buildup in the combustion chamber and exhaust system.<br>
+        <strong style="color:var(--text-dark)">5. Link your mobile number</strong> to your vehicle registration at vahan.parivahan.gov.in for seamless OTP-based testing and PUC renewal reminders.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- GLOBAL WARMING -->
+<section id="global-warming">
+  <div class="warming-inner">
+    <div class="section-label">Climate Impact</div>
+    <h2 class="section-title">Vehicles & <span class="green">Global Warming</span></h2>
+    <p style="font-size:17px;color:var(--text-soft);max-width:680px;line-height:1.7;margin-top:16px;">
+      A PUC certificate is not just a legal formality — it is your vehicle's climate report card. Here is how vehicle emissions drive global warming and why every test matters.
+    </p>
+
+    <div class="warming-stats">
+      <div class="w-stat-card glass reveal">
+        <div class="w-stat-num" style="color:var(--danger)">16%</div>
+        <div class="w-stat-label">of global CO₂ from transport (IEA 2023)</div>
+      </div>
+      <div class="w-stat-card glass reveal">
+        <div class="w-stat-num" style="color:var(--warn)">1.2°C</div>
+        <div class="w-stat-label">global temperature rise since pre-industrial era</div>
+      </div>
+      <div class="w-stat-card glass reveal">
+        <div class="w-stat-num" style="color:var(--green-primary)">7M+</div>
+        <div class="w-stat-label">premature deaths annually from air pollution (WHO)</div>
+      </div>
+      <div class="w-stat-card glass reveal">
+        <div class="w-stat-num" style="color:#3498db">420</div>
+        <div class="w-stat-label">ppm CO₂ in atmosphere today (vs. 280 ppm pre-1850)</div>
+      </div>
+    </div>
+
+    <div class="warming-story">
+      <div class="warming-story-card glass reveal">
+        <div class="ws-icon">🌡️</div>
+        <div class="ws-title">The Greenhouse Effect from Your Exhaust</div>
+        <div class="ws-text">
+          Every litre of petrol burned releases approximately 2.3 kg of CO₂ into the atmosphere. CO₂ molecules trap infrared radiation from Earth's surface — acting like a blanket around the planet. Since the Industrial Revolution, burning fossil fuels including vehicle fuel has raised atmospheric CO₂ by 50%, causing measurable temperature increases, glacial retreat, and sea level rise. India's 300+ million registered vehicles contribute significantly to this load.
+        </div>
+      </div>
+      <div class="warming-story-card glass reveal">
+        <div class="ws-icon">💨</div>
+        <div class="ws-title">Beyond CO₂ — The Multiplier Gases</div>
+        <div class="ws-text">
+          While CO₂ is the primary climate driver, vehicle exhaust contains gases with far more potent warming effects. Nitrous oxide (N₂O) has a warming potential 273× that of CO₂. Methane (CH₄), which leaks from CNG systems, is 27× more potent. Black carbon (soot) from diesel causes immediate localised warming and darkens ice sheets. A single vehicle emitting above PUC limits can have a disproportionately large climate footprint.
+        </div>
+      </div>
+      <div class="warming-story-card glass reveal">
+        <div class="ws-icon">🏙️</div>
+        <div class="ws-title">Air Quality in Indian Cities</div>
+        <div class="ws-text">
+          According to IQAir's 2023 World Air Quality Report, India has some of the world's most polluted cities, with vehicle emissions a primary contributor. PM2.5 levels in major Indian cities regularly exceed WHO safe limits by 10–20 times. Ground-level ozone (formed from HC + NOₓ in sunlight) damages lung tissue, reduces crop yields, and worsens climate feedback loops. Effective PUC enforcement directly improves the air quality of every Indian city.
+        </div>
+      </div>
+      <div class="warming-story-card glass reveal">
+        <div class="ws-icon">🌿</div>
+        <div class="ws-title">Why Your PUC Test Actually Matters</div>
+        <div class="ws-text">
+          One vehicle emitting twice the legal CO limit for a year releases hundreds of kilograms of extra CO into the atmosphere — converting to CO₂ and extending methane lifetimes. At scale, if every vehicle in India passes PUC testing, it is equivalent to removing millions of unchecked polluters from roads. PUC is not bureaucracy — it is a systematic, scientifically-designed mechanism to reduce India's vehicular emission footprint and protect public health.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUR CENTER -->
+<section id="our-center">
+  <div class="section-label">Visit Us</div>
+  <h2 class="section-title">PIKAKI <span class="green">Pollution Testing Center</span></h2>
+  <p style="font-size:17px;color:var(--text-soft);max-width:680px;line-height:1.7;margin-top:16px;">
+    We are Odisha Government authorised. Every test we conduct is recorded on the National PUC Portal in real time — transparent, accurate, and legally compliant.
+  </p>
+
+  <div class="center-grid">
+    <div class="center-info">
+      <div class="pikaki-card glass">
+        <div class="pikaki-logo">
+          <div class="pl-icon">🌿</div>
+          <div class="pl-text">
+            <h3>PIKAKI POLLUTION TESTING CENTER</h3>
+            <p>Authorised PUC Center · Government of Odisha</p>
+          </div>
+        </div>
+
+        <div class="center-detail-row">
+          <div class="cd-icon">📍</div>
+          <div class="cd-text">
+            <label>Location</label>
+            <p>Odisha, India<br><small style="color:var(--text-soft)">Find us on Google Maps below
+ https://maps.app.goo.gl/GDZNxQHMcZxpFWYSA</small></p>
+          </div>
+        </div>
+
+        <div class="center-detail-row">
+          <div class="cd-icon">🏛️</div>
+          <div class="cd-text">
+            <label>Authorised By</label>
+            <p>Government of Odisha, Transport Department</p>
+          </div>
+        </div>
+
+        <div class="center-detail-row">
+          <div class="cd-icon">🔢</div>
+          <div class="cd-text">
+            <label>PUC Operator Code</label>
+            <p>OR0020126</p>
+            <p>OR0020126</p>
+          </div>
+        </div>
+
+        <div class="center-detail-row">
+          <div class="cd-icon">📄</div>
+          <div class="cd-text">
+            <label>GSTIN</label>
+            <p>21AIVPP4748H1ZT</p>
+          </div>
+        </div>
+
+        <div class="center-detail-row">
+          <div class="cd-icon">💰</div>
+          <div class="cd-text">
+            <label>Test Fee</label>
+            <p>₹118.00 (Including 18% GST) — All vehicle types</p>
+          </div>
+        </div>
+
+        <div class="center-detail-row">
+          <div class="cd-icon">🔗</div>
+          <div class="cd-text">
+            <label>Official Portal</label>
+            <p><a href="https://puc.parivahan.gov.in/puc/" target="_blank" style="color:var(--green-primary);font-weight:700;text-decoration:none">puc.parivahan.gov.in ↗</a></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass" style="border-radius:var(--radius);padding:28px;background:rgba(26,122,60,0.05)">
+        <h4 style="font-size:17px;font-weight:800;color:var(--text-dark);margin-bottom:16px">🚗 Which Vehicles We Test</h4>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-soft)"><span style="color:var(--accent);font-weight:800">✓</span> Petrol Cars</div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-soft)"><span style="color:var(--accent);font-weight:800">✓</span> Diesel Cars & SUVs</div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-soft)"><span style="color:var(--accent);font-weight:800">✓</span> Motorcycles & Scooters</div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-soft)"><span style="color:var(--accent);font-weight:800">✓</span> Three-wheelers / Auto</div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-soft)"><span style="color:var(--accent);font-weight:800">✓</span> CNG Vehicles</div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-soft)"><span style="color:var(--accent);font-weight:800">✓</span> Commercial Trucks & Buses</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-embed">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3742.1!2d85.8!3d20.3!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a19a7a879cf43a1%3A0xf1b5b7a53e2c9d7e!2sPIKAKI%20POLLUTION%20TESTING%20CENTER!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+      <div class="map-overlay-badge">
+        <span>📍</span>
+        <span>PIKAKI PUC Center</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3>PIKAKI Pollution Testing Center</h3>
+        <p>Authorised by the Government of Odisha, committed to cleaner air and a healthier planet. Every PUC test we conduct is a step toward a sustainable future for Odisha and India.</p>
+        <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+          <span style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:100px;padding:6px 16px;font-size:12px;font-weight:600">Govt. Authorised</span>
+          <span style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:100px;padding:6px 16px;font-size:12px;font-weight:600">VAHAN Integrated</span>
+          <span style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:100px;padding:6px 16px;font-size:12px;font-weight:600">GST Registered</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#what-is-puc">What is PUC?</a></li>
+          <li><a href="#how-it-works">How Testing Works</a></li>
+          <li><a href="#live-test">Try Simulation</a></li>
+          <li><a href="#gas-info">Exhaust Gases</a></li>
+          <li><a href="#emission-norms">Emission Norms</a></li>
+          <li><a href="#failed-precautions">Failed PUC Help</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Official Resources</h4>
+        <ul>
+          <li><a href="https://puc.parivahan.gov.in/puc/" target="_blank">PUC Portal ↗</a></li>
+          <li><a href="https://vahan.parivahan.gov.in" target="_blank">VAHAN Portal ↗</a></li>
+          <li><a href="https://morth.nic.in" target="_blank">MoRTH ↗</a></li>
+          <li><a href="https://transport.odisha.gov.in" target="_blank">Odisha Transport ↗</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 PIKAKI Pollution Testing Center · PUC Code: OR0020126 · GSTIN: 21AIVPP4748H1ZT</p>
+      <p>For educational purposes · All emission limits per CMVR 1989 · Form 59 as per Rule 115(2)</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── INTERSECTION OBSERVER ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      if (e.target.classList.contains('step-row')) e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal, .step-row').forEach(el => observer.observe(el));
+
+// ── PROGRESS BAR ──
+const STAGE_LABELS = ['Portal Login','OTP Verify','Vehicle Photo','Probe Insert','Gas Analysis','Certificate'];
+function renderProgress(containerId, activeIdx) {
+  const c = document.getElementById(containerId);
+  if (!c) return;
+  c.innerHTML = STAGE_LABELS.map((label, i) => `
+    <div class="sp-step">
+      <div class="sp-dot ${i < activeIdx ? 'done' : i === activeIdx ? 'active' : ''}">${i < activeIdx ? '✓' : i+1}</div>
+      <div class="sp-label">${label}</div>
+    </div>
+  `).join('');
+}
+
+// ── SIMULATION STATE ──
+let currentStage = 0;
+
+function showStage(n) {
+  document.querySelectorAll('.sim-stage').forEach(s => s.classList.remove('active'));
+  document.getElementById('stage-' + n).classList.add('active');
+  currentStage = n;
+}
+
+function startSimulation() {
+  showStage(1);
+  renderProgress('progress-bar', 0);
+  startPortalAnimation();
+}
+
+function goStage(n) {
+  showStage(n);
+  const pbarId = 'progress-bar-' + n;
+  renderProgress(pbarId, n - 1);
+  if (n === 2) startOTPAnimation();
+  else if (n === 3) startCameraAnimation();
+  else if (n === 4) startProbeAnimation();
+  else if (n === 5) startAnalysisAnimation();
+  else if (n === 6) startCertAnimation();
+}
+
+function resetSimulation() {
+  showStage(0);
+  // Reset all inputs
+  document.getElementById('reg-input').value = '';
+  document.getElementById('reg-input').className = 'sim-input';
+  document.getElementById('typing-status').textContent = 'Typing vehicle number...';
+  document.getElementById('btn-next-1').style.display = 'none';
+  // Reset OTP
+  for (let i = 0; i < 6; i++) {
+    const b = document.getElementById('otp-' + i);
+    if (b) { b.textContent = '–'; b.classList.remove('filled'); }
+  }
+  document.getElementById('otp-status').textContent = 'Awaiting OTP...';
+  document.getElementById('btn-next-2').style.display = 'none';
+  // Reset camera
+  document.getElementById('plate-detected').style.display = 'none';
+  document.getElementById('cam-status').textContent = 'Scanning registration plate...';
+  document.getElementById('btn-next-3').style.display = 'none';
+  // Reset probe
+  document.getElementById('probe-status-text').textContent = 'Engine warming up...';
+  document.getElementById('probe-next-area').style.display = 'none';
+  document.getElementById('rpm-display').style.opacity = '0';
+  document.getElementById('rpm-val').textContent = '800';
+  const smokeArea = document.getElementById('smoke-area');
+  if (smokeArea) smokeArea.innerHTML = '';
+  // Reset analysis
+  document.getElementById('val-co').textContent = '0.00 %';
+  document.getElementById('val-hc').textContent = '0 ppm';
+  document.getElementById('val-lam').textContent = '0.00';
+  document.getElementById('val-sm').textContent = '0.00 m⁻¹';
+  ['bar-co','bar-hc','bar-lam','bar-sm'].forEach(id => {
+    const b = document.getElementById(id);
+    if (b) b.style.width = '0%';
+  });
+  document.getElementById('analysis-log').innerHTML = '<div class="log-line green">[ INIT ] PUC Analyser v4.2.1 online...</div>';
+  document.getElementById('analysis-next').style.display = 'none';
+}
+
+// ── STAGE 1: PORTAL ──
+function startPortalAnimation() {
+  const input = document.getElementById('reg-input');
+  const status = document.getElementById('typing-status');
+  const fullText = 'OR02BV9194';
+  let idx = 0;
+  input.value = '';
+  input.className = 'sim-input typing';
+  
+  const typeInterval = setInterval(() => {
+    input.value += fullText[idx];
+    idx++;
+    if (idx >= fullText.length) {
+      clearInterval(typeInterval);
+      input.className = 'sim-input filled';
+      status.textContent = '✅ Vehicle found: 2011 Diesel Vehicle, BS-III, Registration confirmed';
+      status.style.color = 'var(--pass)';
+      setTimeout(() => {
+        document.getElementById('btn-next-1').style.display = 'inline-flex';
+      }, 800);
+    }
+  }, 120);
+}
+
+// ── STAGE 2: OTP ──
+function startOTPAnimation() {
+  const otp = ['7', '4', '2', '9', '1', '6'];
+  let idx = 0;
+  const status = document.getElementById('otp-status');
+  status.textContent = 'Receiving OTP from VAHAN system...';
+  
+  const fillOTP = () => {
+    if (idx >= otp.length) {
+      status.textContent = '✅ OTP verified — Vehicle identity confirmed';
+      status.style.color = 'var(--pass)';
+      document.getElementById('btn-next-2').style.display = 'inline-flex';
+      return;
+    }
+    const box = document.getElementById('otp-' + idx);
+    box.textContent = otp[idx];
+    box.classList.add('filled');
+    idx++;
+    setTimeout(fillOTP, 320);
+  };
+  
+  setTimeout(fillOTP, 1200);
+}
+
+// ── STAGE 3: CAMERA ──
+function startCameraAnimation() {
+  const status = document.getElementById('cam-status');
+  const plateEl = document.getElementById('plate-detected');
+  
+  setTimeout(() => {
+    status.textContent = '🔍 Detecting number plate...';
+  }, 800);
+  
+  setTimeout(() => {
+    plateEl.style.display = 'block';
+    status.textContent = '✅ Registration plate OR02BV9194 detected & matched — Photo captured';
+    status.style.color = 'var(--pass)';
+    document.getElementById('btn-next-3').style.display = 'inline-flex';
+  }, 3000);
+}
+
+// ── STAGE 4: PROBE ──
+function startProbeAnimation() {
+  const statusText = document.getElementById('probe-status-text');
+  const rpmDisplay = document.getElementById('rpm-display');
+  const rpmVal = document.getElementById('rpm-val');
+  const smokeArea = document.getElementById('smoke-area');
+  
+  // Create smoke particles
+  function addSmoke() {
+    const p = document.createElement('div');
+    p.className = 'smoke-p';
+    const size = 20 + Math.random() * 40;
+    p.style.cssText = `
+      width:${size}px;height:${size}px;
+      left:${Math.random() * 60}%;
+      bottom:${10 + Math.random() * 20}%;
+      animation-delay:${Math.random() * 2}s;
+      animation-duration:${1.5 + Math.random() * 1.5}s;
+    `;
+    smokeArea.appendChild(p);
+    setTimeout(() => p.remove(), 3000);
+  }
+  
+  const smokeInterval = setInterval(addSmoke, 300);
+  
+  // Warm up phase
+  rpmDisplay.style.opacity = '1';
+  let rpm = 800;
+  const rpmInterval = setInterval(() => {
+    rpm += 15;
+    rpmVal.textContent = rpm;
+    if (rpm >= 900) { clearInterval(rpmInterval); rpmVal.textContent = '850 (Idle)'; }
+  }, 50);
+  
+  // Insert probe after 2s
+  setTimeout(() => {
+    statusText.textContent = '⚙️ Inserting probe into exhaust pipe...';
+    const probe = document.getElementById('probe-elem');
+    if (probe) {
+      probe.style.width = '65px';
+    }
+  }, 2000);
+  
+  // Rev to high idle
+  setTimeout(() => {
+    statusText.textContent = '🚀 Accelerating to 2,500 RPM — High-idle emission test...';
+    let rpm2 = 850;
+    const rpmInterval2 = setInterval(() => {
+      rpm2 += 60;
+      rpmVal.textContent = rpm2;
+      if (rpm2 >= 2500) {
+        clearInterval(rpmInterval2);
+        rpmVal.textContent = '2,500 (High-Idle)';
+        clearInterval(smokeInterval);
+        
+        setTimeout(() => {
+          statusText.textContent = '✅ Sample collected — Sending to analyser';
+          document.getElementById('probe-next-area').style.display = 'block';
+        }, 1500);
+      }
+    }, 40);
+  }, 4000);
+}
+
+// ── STAGE 5: ANALYSIS ──
+function startAnalysisAnimation() {
+  const log = document.getElementById('analysis-log');
+  
+  function addLog(text, cls, delay) {
+    setTimeout(() => {
+      const line = document.createElement('div');
+      line.className = 'log-line ' + (cls || '');
+      line.textContent = text;
+      log.appendChild(line);
+      log.scrollTop = log.scrollHeight;
+    }, delay);
+  }
+  
+  addLog('[ SYS ] Sample received from exhaust probe...', 'green', 300);
+  addLog('[ SYS ] Pre-conditioning sensors...', '', 700);
+  addLog('[ CO  ] NDIR infrared sensor warming up...', 'yellow', 1200);
+  addLog('[ HC  ] Semiconductor sensor active...', 'yellow', 1700);
+  addLog('[ LAM ] O₂ electrochemical cell ready...', 'yellow', 2200);
+  addLog('[ SM  ] Opacity photoelectric sensor calibrated...', 'yellow', 2700);
+  addLog('[ CO  ] Reading Carbon Monoxide...', 'green', 3200);
+  addLog('[ HC  ] Reading Hydrocarbons...', 'green', 3700);
+  addLog('[ LAM ] Computing Lambda ratio...', 'green', 4200);
+  addLog('[ SM  ] Measuring smoke opacity...', 'green', 4700);
+  addLog('[ SYS ] All readings complete — comparing against BS-III limits...', 'green', 5500);
+  addLog('[ ✓  ] All values WITHIN prescribed limits', 'green', 6200);
+  addLog('[ SYS ] Transmitting to NIC PUC national database...', 'green', 6800);
+  addLog('[ ✓  ] Certificate generation authorised', 'green', 7400);
+  
+  // Animate readings
+  function animateBar(barId, valId, targetPct, targetVal, unit, delay) {
+    setTimeout(() => {
+      const bar = document.getElementById(barId);
+      const val = document.getElementById(valId);
+      bar.style.width = targetPct + '%';
+      let current = 0;
+      const step = targetVal / 60;
+      const interval = setInterval(() => {
+        current = Math.min(current + step, targetVal);
+        val.textContent = current.toFixed(2) + ' ' + unit;
+        if (current >= targetVal) {
+          clearInterval(interval);
+          val.textContent = targetVal.toFixed(2) + ' ' + unit;
+        }
+      }, 30);
+    }, delay);
+  }
+  
+  setTimeout(() => {
+    document.getElementById('val-co').textContent = '0.00 %';
+    animateBar('bar-co', 'val-co', 12, 0.18, '%', 3300);
+    animateBar('bar-hc', 'val-hc', 8, 85, 'ppm', 3800);
+    animateBar('bar-lam', 'val-lam', 52, 0.98, '', 4300);
+    animateBar('bar-sm', 'val-sm', 68, 1.67, 'm⁻¹', 4800);
+  }, 0);
+  
+  setTimeout(() => {
+    document.getElementById('analysis-next').style.display = 'block';
+  }, 8000);
+}
+
+// ── STAGE 6: CERT ──
+function startCertAnimation() {
+  // Just reveal with animation (already done via CSS)
+}
+</script>
+</body>
+</html>
